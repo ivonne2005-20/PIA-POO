@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Biblioteca - FIME</title>
+    <style>
+        /* ESTILOS GLOBALES */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #f4f4f7; color: #333; }
+        
+        /* CABEZAL ESTILO FIME (Basado en tu imagen) */
+        .header-fime { background-color: #3b82f6; /* Azul de tu imagen */ color: white; padding: 20px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .header-fime .logo-area { display: flex; align-items: center; justify-content: center; margin-bottom: 15px; }
+        .header-fime img { height: 40px; margin-right: 15px; /* Imagen de libros ficticia para el logo */ }
+        .header-fime h1 { margin: 0; font-size: 28px; font-weight: bold; }
+        
+        /* MENÚ DE NAVEGACIÓN */
+        .nav-fime { display: flex; justify-content: center; background-color: #60a5fa; /* Azul claro */ padding: 10px; }
+        .nav-fime a { color: white; text-decoration: none; padding: 10px 20px; font-weight: 600; font-size: 14px; text-transform: uppercase; border-radius: 4px; transition: background 0.3s; }
+        .nav-fime a:hover { background-color: rgba(255, 255, 255, 0.2); }
+        .nav-fime a.active { background-color: #8e24aa; /* Tu morado para el active */ }
+
+        /* CONTENEDOR PRINCIPAL */
+        .main-container { max-width: 1000px; margin: 30px auto; padding: 0 20px; }
+        
+        /* SECCIONES OCULTAS POR DEFECTO */
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+
+        /* ESTILOS DE TUS TARJETAS (Mantenidos) */
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 30px; border-top: 5px solid #8e24aa; /* Tono morado */ }
+        h2 { color: #6a1b9a; margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid #e1bee7; padding-bottom: 10px; font-size: 20px; }
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 14px; color: #4a148c; }
+        .input-group input, .input-group select { width: 100%; padding: 10px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; background-color: #f9fafb; transition: border 0.2s; }
+        .input-group input:focus, .input-group select:focus { border-color: #8e24aa; outline: none; background-color: white; }
+        button { background-color: #8e24aa; color: white; border: none; padding: 12px 20px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; font-size: 16px; transition: background 0.2s; }
+        button:hover { background-color: #6a1b9a; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; background: white; font-size: 14px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f3e5f5; color: #4a148c; text-transform: uppercase; }
+        
+        /* Pequeña nota de ayuda visual para la defensa */
+        .info-nota { font-size: 12px; color: #6b7280; margin-top: 5px; display: block; font-style: italic; }
+    </style>
+</head>
+<body>
+
+    <header class="header-fime">
+        <div class="logo-area">
+            <img src="https://cdn-icons-png.flaticon.com/512/3145/3145827.png" alt="Logo Libros"> <h1>Biblioteca FIME</h1>
+        </div>
+    </header>
+
+    <nav class="nav-fime" id="main-nav">
+        <a href="#inicio" class="active">Inicio</a>
+        <a href="#libros">Libros</a>
+        <a href="#autores">Autores</a>
+        <a href="#lectores">Lectores</a>
+        <a href="#prestamos">Servicios</a>
+        <a href="#multas">Multas</a> 
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <main class="main-container">
+
+        <section id="inicio" class="content-section active">
+            <div class="card full-width">
+                <h2> Bitácora de Préstamos Activos</h2>
+                <table id="tabla-prestamos">
+                    <thead>
+                        <tr>
+                            <th>ID Préstamo</th>
+                            <th>Lector</th>
+                            <th>Libro</th>
+                            <th>Fecha Retiro</th>
+                            <th>Fecha Límite</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="libros" class="content-section">
+            <div class="card">
+                <h2> Registrar Nuevo Libro</h2>
+                <form id="form-libro">
+                    <div class="input-group"><label>Nombre del Libro:</label><input type="text" id="lib-nombre" required></div>
+                    <div class="input-group"><label>Género/Tipo:</label><input type="text" id="lib-tipo" placeholder="Ej. Novela"></div>
+                    <div class="input-group"><label>Editorial:</label><input type="text" id="lib-editorial"></div>
+                    <div class="input-group"><label>Año de Publicación:</label><input type="number" id="lib-anio"></div>
+                    <div class="input-group">
+                        <label>Asignar Autor:</label>
+                        <select id="lib-autor-select" required><option value="">Cargando autores...</option></select>
+                    </div>
+                    <button type="submit">Guardar Libro</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="autores" class="content-section">
+            <div class="card">
+                <h2> Registrar Nuevo Autor</h2>
+                <form id="form-autor">
+                    <div class="input-group"><label>Nombre:</label><input type="text" id="aut-nombre" required placeholder="Ej. Gabriel García Márquez"></div>
+                    <div class="input-group"><label>Nacionalidad:</label><input type="text" id="aut-nacionalidad" placeholder="Ej. Colombiana"></div>
+                    <div class="input-group"><label>Año de Nacimiento:</label><input type="number" id="aut-anio"></div>
+                    <button type="submit">Guardar Autor</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="lectores" class="content-section">
+            <div class="card">
+                <h2> Registrar Nuevo Lector</h2>
+                <form id="form-lector">
+                    <div class="input-group"><label>Nombre Completo:</label><input type="text" id="lec-nombre" required></div>
+                    <div class="input-group"><label>Facultad:</label><input type="text" id="lec-facultad" required placeholder="Ej. FIME"></div>
+                    
+                    <div class="input-group">
+                        <label>Teléfono Celular:</label>
+                        <input type="tel" id="lec-telefono" required placeholder="Ej. 8110002233">
+                        <span class="info-nota">Se utilizará para el envío de alertas automáticas vía SMS/WhatsApp.</span>
+                    </div>
+                    
+                    <button type="submit">Guardar Lector</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="prestamos" class="content-section">
+            <div class="card">
+                <h2> Registrar Préstamo de Libro</h2>
+                <form id="form-prestamo">
+                    <div class="input-group">
+                        <label>Seleccionar Lector:</label>
+                        <select id="pres-lector-select" required><option value="">Cargando lectores...</option></select>
+                    </div>
+                    <div class="input-group">
+                        <label>Seleccionar Libro:</label>
+                        <select id="pres-libro-select" required><option value="">Cargando libros...</option></select>
+                    </div>
+                    <div class="input-group"><label>Fecha Devolución:</label><input type="date" id="pres-fecha-dev" required></div>
+                    <button type="submit">Registrar Salida</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="multas" class="content-section">
+            <div class="card">
+                <h2> Registrar Nueva Multa</h2>
+                <form id="form-multa">
+                    <div class="input-group">
+                        <label>Seleccionar Préstamo Afectado (Folio):</label>
+                        <select id="mul-prestamo-select" required><option value="">Cargando préstamos...</option></select>
+                    </div>
+                    <div class="input-group">
+                        <label>Días de Retraso:</label>
+                        <input type="number" id="mul-dias" required placeholder="Ej. 5">
+                    </div>
+                    <div class="input-group">
+                        <label>Monto Total a Pagar ($):</label>
+                        <input type="number" step="0.01" id="mul-monto" required placeholder="Ej. 50.00">
+                    </div>
+                    <button type="submit">Aplicar Multa</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2> Historial de Multas Aplicadas</h2>
+                <table id="tabla-multas">
+                    <thead>
+                        <tr>
+                            <th>ID Multa</th>
+                            <th>ID Préstamo</th>
+                            <th>Lector</th>
+                            <th>Días Retraso</th>
+                            <th>Monto</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="contacto" class="content-section">
+            <div class="card">
+                <h2> Contacto - FIME</h2>
+                <p>Para más información, acude a la biblioteca central de la Facultad de Ingeniería Mecánica y Eléctrica.</p>
+                <p>UANL, Ciudad Universitaria.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+    
+    <script>
+        document.getElementById('main-nav').addEventListener('click', function(e) {
+            if (e.target.tagName === 'A') {
+                e.preventDefault();
+                // Ocultar todas las secciones
+                document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+                // Quitar 'active' de todos los enlaces
+                document.querySelectorAll('.nav-fime a').forEach(a => a.classList.remove('active'));
+                
+                // Mostrar la sección correspondiente
+                const id = e.target.getAttribute('href');
+                document.querySelector(id).classList.add('active');
+                e.target.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
